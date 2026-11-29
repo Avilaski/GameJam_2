@@ -8,6 +8,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health Settings")]
     public int maxHealth = 100;
     public int currentHealth;
+    public GameOverManager gameOverManager;
 
     [Header("UI")]
     public Slider healthBar;
@@ -39,6 +40,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (currentHealth <= 0)
+            return;
+
         currentHealth -= damage;
 
         currentHealth = Mathf.Clamp(
@@ -46,10 +50,20 @@ public class PlayerHealth : MonoBehaviour
         );
 
         UpdateHealthBar();
+
+        if (currentHealth == 0)
+        {
+            gameOverManager.GameOver();
+        }
     }
+
 
     public void Heal(int amount)
     {
+
+        if (currentHealth <= 0)
+            return;
+
         currentHealth += amount;
 
         currentHealth = Mathf.Clamp(
