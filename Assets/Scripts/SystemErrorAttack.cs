@@ -17,7 +17,10 @@ public class SystemErrorAttack : MonoBehaviour
 
     void Start()
     {
-        errorPopup.SetActive(false);
+        if (errorPopup != null)
+        {
+            errorPopup.SetActive(false);
+        }
     }
 
     void Update()
@@ -34,6 +37,8 @@ public class SystemErrorAttack : MonoBehaviour
 
     public void TriggerAttack()
     {
+        Debug.Log("INITIAL SYSTEM ERROR ATTACK TRIGGERED");
+
         // Prevent overlapping attacks
         if (isAttackActive)
             return;

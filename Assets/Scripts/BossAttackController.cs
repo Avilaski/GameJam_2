@@ -6,19 +6,19 @@ public class BossAttackController : MonoBehaviour
 {
     [Header("Attack References")]
     public LaserAttack laserAttack;
-    public SystemErrorAttack systemErrorAttack;
+    public SystemErrorPopupSpawner popupSpawner;
 
     [Header("Attack Timing")]
-    public float initialDelay = 3f;
-    public float minCooldown = 3f;
-    public float maxCooldown = 6f;
+    public float initialDelay = 5f;
+    public float minCooldown = 50f;
+    public float maxCooldown = 80f;
 
     [Header("Attack Settings")]
     public bool automaticAttacks = true;
-    public bool allowMultipleAttacks = true;
+    public bool allowMultipleAttacks = false;
 
     [Range(0f, 1f)]
-    public float combinedAttackChance = 0.2f;
+    public float combinedAttackChance = 0f;
 
     IEnumerator Start()
     {
@@ -37,27 +37,28 @@ public class BossAttackController : MonoBehaviour
         }
     }
 
+
     public void SelectRandomAttack()
     {
         bool laserAvailable = !laserAttack.IsAttacking;
-        bool errorAvailable = !systemErrorAttack.IsAttacking;
+        bool popupAvailable = popupSpawner != null;
 
         // Prevent simultaneous attacks if disabled
         if (!allowMultipleAttacks)
         {
-            if (!laserAvailable || !errorAvailable)
+            if (!laserAvailable || !popupAvailable)
                 return;
         }
 
         // Both attacks are available
-        if (laserAvailable && errorAvailable)
+        if (laserAvailable && popupAvailable)
         {
             // Chance to perform both attacks
             if (allowMultipleAttacks &&
                 Random.value < combinedAttackChance)
             {
                 laserAttack.TriggerAttack();
-                systemErrorAttack.TriggerAttack();
+                popupSpawner.TriggerPopupAttack();
 
                 Debug.Log("Boss: Combined Attack");
                 return;
@@ -73,23 +74,23 @@ public class BossAttackController : MonoBehaviour
             }
             else
             {
-                systemErrorAttack.TriggerAttack();
-                Debug.Log("Boss: System Error Attack");
+                popupSpawner.TriggerPopupAttack();
+                Debug.Log("Boss: Multiple System Error Attack");
             }
         }
         else if (allowMultipleAttacks)
         {
-            // Allow another attack while one is active
             if (laserAvailable)
             {
                 laserAttack.TriggerAttack();
                 Debug.Log("Boss: Laser Attack");
             }
-            else if (errorAvailable)
+            else if (popupAvailable)
             {
-                systemErrorAttack.TriggerAttack();
-                Debug.Log("Boss: System Error Attack");
+                popupSpawner.TriggerPopupAttack();
+                Debug.Log("Boss: Multiple System Error Attack");
             }
         }
     }
+
 }
