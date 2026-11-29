@@ -18,10 +18,6 @@ public class BossDialogueController : MonoBehaviour
         "You actually intend to fight me?";
 
     [TextArea(2, 4)]
-    public string settingsDialogue =
-        "Adjusting your settings won't improve your odds.";
-
-    [TextArea(2, 4)]
     public string exitDialogue =
         "Leaving already? I'm afraid I can't allow that.";
 
