@@ -1,5 +1,5 @@
 # Void Protocol
-Made by:
+Made by:  
 Greg Avila Jr.  
 Adrian Bacolod  
 Gianela Kim Agsalon  
