@@ -12,3 +12,7 @@ Void Protocol is a 3D survival boss encounter where the player aims to survive a
 **W / A / S / D** - Move  
 **Space** - Jump  
 **Left Mouse Button** - Close error popups
+  
+<br />
+
+**Please extract the "VoidProtocol" zip file for the packaged game.**
