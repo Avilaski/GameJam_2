@@ -13,6 +13,8 @@ public class PlayerHealth : MonoBehaviour
     [Header("UI")]
     public Slider healthBar;
 
+    private bool isDead = false;
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -24,7 +26,7 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         // Temporary controls for testing
-        if (Keyboard.current == null)
+        if (Keyboard.current == null || isDead)
             return;
 
         if (Keyboard.current.hKey.wasPressedThisFrame)
@@ -40,35 +42,30 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (currentHealth <= 0)
+        if (isDead)
             return;
 
         currentHealth -= damage;
 
-        currentHealth = Mathf.Clamp(
-            currentHealth, 0, maxHealth
-        );
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         UpdateHealthBar();
 
         if (currentHealth == 0)
         {
+            isDead = true;
             gameOverManager.GameOver();
         }
     }
 
-
     public void Heal(int amount)
     {
-
-        if (currentHealth <= 0)
+        if (isDead)
             return;
 
         currentHealth += amount;
 
-        currentHealth = Mathf.Clamp(
-            currentHealth, 0, maxHealth
-        );
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         UpdateHealthBar();
     }
