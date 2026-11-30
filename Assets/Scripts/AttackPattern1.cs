@@ -5,43 +5,31 @@ using UnityEngine;
 public class AttackPattern1 : MonoBehaviour
 {
     [SerializeField]
+    private SmallRockAttackPreset defaultPreset;
+    private SmallRockAttackPreset activePreset;
+    [SerializeField]
     private GameObject rockPrefab;
     [SerializeField]
     private MeshCollider arenaBounds;
-    [SerializeField, Min(0f)]
-    private float edgeMargin = 3f;
-    [SerializeField, Min(0f)]
-    private float minimumSpacing = 5f;
-    [SerializeField, Min(1)]
-    private int rockCount = 8;
-    [SerializeField, Min(0f)]
-    private float spawnInterval = 0.35f;
-    [SerializeField]
-    private float heightOffset;
-    [SerializeField]
-    private bool playOnStart;
     private const int PlacementAttempts = 50;
     private readonly List<Vector3> spawnPositions = new List<Vector3>();
     private readonly List<GameObject> activeRocks = new List<GameObject>();
     public bool IsPlaying { get; private set; }
 
-    private void Start()
-    {
-        if (playOnStart)
-        {
-            PlayPattern();
-        }
-    }
-
     [ContextMenu("Play Pattern")]
     public void PlayPattern()
     {
-        if (!Application.isPlaying || IsPlaying)
+        PlayPattern(defaultPreset);
+    }
+
+    public void PlayPattern(SmallRockAttackPreset preset)
+    {
+        if (!Application.isPlaying || IsPlaying || preset == null)
         {
             return;
         }
 
-        if (rockPrefab == null || arenaBounds == null || arenaBounds.sharedMesh == null)
+        if (rockPrefab == null || rockPrefab.GetComponent<SmallRockAttackController>() == null || arenaBounds == null || arenaBounds.sharedMesh == null)
         {
             Debug.LogError("Assign the rock prefab and ArenaBounds mesh collider.", this);
             return;
@@ -50,8 +38,8 @@ public class AttackPattern1 : MonoBehaviour
         Vector3 scale = arenaBounds.transform.lossyScale;
         Bounds bounds = arenaBounds.sharedMesh.bounds;
         if (Mathf.Abs(scale.x) < 0.001f || Mathf.Abs(scale.z) < 0.001f ||
-            bounds.size.x * Mathf.Abs(scale.x) <= edgeMargin * 2f ||
-            bounds.size.z * Mathf.Abs(scale.z) <= edgeMargin * 2f)
+            bounds.size.x * Mathf.Abs(scale.x) <= preset.EdgeMargin * 2f ||
+            bounds.size.z * Mathf.Abs(scale.z) <= preset.EdgeMargin * 2f)
         {
             Debug.LogError("ArenaBounds must be wider and longer than twice the edge margin.", this);
             return;
@@ -59,13 +47,14 @@ public class AttackPattern1 : MonoBehaviour
 
         spawnPositions.Clear();
         activeRocks.Clear();
+        activePreset = Instantiate(preset);
         IsPlaying = true;
         StartCoroutine(SpawnRocks());
     }
 
     private IEnumerator SpawnRocks()
     {
-        for (int i = 0; i < rockCount; i++)
+        for (int i = 0; i < activePreset.RockCount; i++)
         {
             if (!TryGetPosition(out Vector3 position))
             {
@@ -74,10 +63,11 @@ public class AttackPattern1 : MonoBehaviour
 
             spawnPositions.Add(position);
             GameObject rock = Instantiate(rockPrefab, position, rockPrefab.transform.rotation);
+            rock.GetComponent<SmallRockAttackController>().Configure(activePreset);
             activeRocks.Add(rock);
-            if (i < rockCount - 1)
+            if (i < activePreset.RockCount - 1 && activePreset.SpawnInterval > 0f)
             {
-                yield return new WaitForSeconds(spawnInterval);
+                yield return new WaitForSeconds(activePreset.SpawnInterval);
             }
         }
 
@@ -95,28 +85,29 @@ public class AttackPattern1 : MonoBehaviour
         }
 
         IsPlaying = false;
+        ClearPreset();
     }
 
     private bool TryGetPosition(out Vector3 position)
     {
         Bounds bounds = arenaBounds.sharedMesh.bounds;
         Vector3 scale = arenaBounds.transform.lossyScale;
-        float marginX = edgeMargin / Mathf.Abs(scale.x);
-        float marginZ = edgeMargin / Mathf.Abs(scale.z);
+        float marginX = activePreset.EdgeMargin / Mathf.Abs(scale.x);
+        float marginZ = activePreset.EdgeMargin / Mathf.Abs(scale.z);
         for (int i = 0; i < PlacementAttempts; i++)
         {
             Vector3 localPosition = new Vector3(
                 Random.Range(bounds.min.x + marginX, bounds.max.x - marginX),
                 bounds.max.y,
                 Random.Range(bounds.min.z + marginZ, bounds.max.z - marginZ));
-            position = arenaBounds.transform.TransformPoint(localPosition) + Vector3.up * heightOffset;
+            position = arenaBounds.transform.TransformPoint(localPosition) + Vector3.up * activePreset.HeightOffset;
             bool clear = true;
 
             foreach (Vector3 previous in spawnPositions)
             {
                 Vector3 difference = position - previous;
                 difference.y = 0f;
-                if (difference.sqrMagnitude < minimumSpacing * minimumSpacing)
+                if (difference.sqrMagnitude < activePreset.MinimumSpacing * activePreset.MinimumSpacing)
                 {
                     clear = false;
                     break;
@@ -133,7 +124,7 @@ public class AttackPattern1 : MonoBehaviour
         return false;
     }
 
-    private void OnDisable()
+    public void StopPattern()
     {
         StopAllCoroutines();
         foreach (GameObject rock in activeRocks)
@@ -148,5 +139,21 @@ public class AttackPattern1 : MonoBehaviour
         activeRocks.Clear();
         spawnPositions.Clear();
         IsPlaying = false;
+        ClearPreset();
     }
+
+    private void ClearPreset()
+    {
+        if (activePreset != null)
+        {
+            Destroy(activePreset);
+            activePreset = null;
+        }
+    }
+
+    private void OnDisable()
+    {
+        StopPattern();
+    }
+
 }
