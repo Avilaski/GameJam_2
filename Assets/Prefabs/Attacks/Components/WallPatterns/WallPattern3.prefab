@@ -1403,7 +1403,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.573
+  m_Volume: 0.516
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1500,13 +1500,13 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 587946a3c56f1004a87a0484e566ccd9, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.606
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 149
   DopplerLevel: 0
   MinDistance: 1
   MaxDistance: 500
@@ -1598,8 +1598,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startSource: {fileID: 8300000000000000000}
   startClip: {fileID: 0}
+  startSoundDuration: 0
+  startFadeOutDuration: 0.3
   loopSource: {fileID: 8300000000000000001}
-  fadeOutDuration: 13
+  fadeOutDuration: 2
 --- !u!114 &8000000000000040482
 MonoBehaviour:
   m_ObjectHideFlags: 0

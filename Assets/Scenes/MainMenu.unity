@@ -407,6 +407,23 @@ MonoBehaviour:
   maximumActionInterval: 6
   automaticAttacks: 1
   allowMultipleAttacks: 1
+  laserAttack: {fileID: 199019447}
+  systemErrorAttack: {fileID: 0}
+  initialDelay: 3
+  minCooldown: 3
+  maxCooldown: 6
+  automaticAttacks: 1
+  allowMultipleAttacks: 1
+  combinedAttackChance: 0.2
+  attackSoundVolume: 0.6
+  flexingSound: {fileID: 8300000, guid: 1a6b191fd8e84f98afe6539de9322426, type: 3}
+  monsterAttackSound: {fileID: 8300000, guid: 11dc1b08001525248bedf3976063178e, type: 3}
+  kaijuGrowlSound: {fileID: 8300000, guid: 0baa1c85e840a484b878393528a3e10a, type: 3}
+  flexingSoundDelay: 0.25
+  roarSoundDelay: 0.25
+  roarSounds:
+  - {fileID: 8300000, guid: 3653e2112dad58541b94d4c43865bdd6, type: 3}
+  - {fileID: 8300000, guid: 545cc69def7e47cfa6b82ed7d2b27cc2, type: 3}
 --- !u!114 &199019449
 MonoBehaviour:
   m_ObjectHideFlags: 0
