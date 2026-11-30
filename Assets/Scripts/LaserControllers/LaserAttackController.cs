@@ -1,29 +1,26 @@
 
 using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections;
 
-public class LaserAttack : MonoBehaviour
+public class LaserAttackController : MonoBehaviour
 {
     [Header("References")]
     public Transform laserOrigin;
     public ParticleSystem laserBeam;
 
     [Header("Attack Settings")]
-    public float startAngle = -60f;
-    public float endAngle = 60f;
-    public float sweepDuration = 3f;
-    public float chargeTime = 1f;
+    private float startAngle;
+    private float endAngle;
+    private float sweepDuration;
+    private float chargeTime;
 
     [Header("Damage Settings")]
-    public int damage = 10;
-    public float laserRange = 20f;
-    public float laserRadius = 0.3f;
-    public float damageInterval = 0.5f;
-    public LayerMask playerLayer;
-
-    [Header("Testing")]
-    public bool enableTestKey = true;
+    private int damage;
+    private float laserRange;
+    private float laserRadius;
+    private float damageInterval;
+    [SerializeField]
+    private LayerMask playerLayer;
 
     private bool isAttacking = false;
     private Quaternion originalRotation;
@@ -31,8 +28,19 @@ public class LaserAttack : MonoBehaviour
 
     public bool IsAttacking => isAttacking;
 
-    void Start()
+    private void Awake()
     {
+        if (laserBeam == null)
+        {
+            if (enabled)
+            {
+                Debug.LogError("Assign the laser beam.", this);
+            }
+
+            enabled = false;
+            return;
+        }
+
         originalRotation = laserBeam.transform.localRotation;
 
         laserBeam.Stop(
@@ -41,18 +49,7 @@ public class LaserAttack : MonoBehaviour
         );
     }
 
-    void Update()
-    {
-        if (enableTestKey && Keyboard.current != null)
-        {
-            if (Keyboard.current.lKey.wasPressedThisFrame)
-            {
-                TriggerAttack();
-            }
-        }
-    }
-
-    public void TriggerAttack()
+    public void TriggerAttack(LaserAttackPreset preset)
     {
         if (isAttacking)
         {
@@ -66,10 +63,16 @@ public class LaserAttack : MonoBehaviour
             return;
         }
 
+        startAngle = preset.StartAngle;
+        endAngle = preset.EndAngle;
+        sweepDuration = preset.SweepDuration;
+        chargeTime = preset.ChargeTime;
+        damage = preset.Damage;
+        laserRange = preset.LaserRange;
+        laserRadius = preset.LaserRadius;
+        damageInterval = preset.DamageInterval;
         StartCoroutine(SweepLaser());
     }
-
-
 
     IEnumerator SweepLaser()
     {
@@ -146,8 +149,6 @@ public class LaserAttack : MonoBehaviour
         Debug.Log("Laser finished. Ready for next attack.");
     }
 
-
-
     Vector3 GetLaserStart()
     {
         return laserBeam.transform.TransformPoint(
@@ -197,6 +198,22 @@ public class LaserAttack : MonoBehaviour
                 break;
             }
         }
+    }
+
+    public void StopAttack()
+    {
+        StopAllCoroutines();
+        isAttacking = false;
+        if (laserBeam != null)
+        {
+            laserBeam.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            laserBeam.transform.localRotation = originalRotation;
+        }
+    }
+
+    private void OnDisable()
+    {
+        StopAttack();
     }
 
     void OnDrawGizmosSelected()

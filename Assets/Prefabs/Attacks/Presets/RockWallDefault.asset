@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5159615802a94898815c975e6c5f488e, type: 3}
+  m_Name: RockWallDefault
+  m_EditorClassIdentifier: 
+  cooldown: 3
+  windupDuration: 0
+  selectionWeight: 1
+  waveCount: 5
+  spawnInterval: 3
+  movementSpeed: 5
+  randomOrder: 1
+  damage: 10
+  damageDelay: 0
+  damageLifetime: 10
+  colliderDelay: 0
+  colliderLifetime: 10
+  automaticLifetime: 1
+  manualLifetime: 10
+  lifetimePadding: 0.5
+  layoutIndices: []

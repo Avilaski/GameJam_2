@@ -3293,21 +3293,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 50d708407617292408058ff7af2b1ff6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LaserAttack
+  m_EditorClassIdentifier: Assembly-CSharp::LaserAttackController
   laserOrigin: {fileID: 1173633184}
   laserBeam: {fileID: 1047147488}
-  startAngle: -60
-  endAngle: 60
-  sweepDuration: 10
-  chargeTime: 0
-  damage: 10
-  laserRange: 65
-  laserRadius: 1
-  damageInterval: 0.5
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
-  enableTestKey: 1
 --- !u!114 &199019448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3320,14 +3311,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a1bc099ea8dc8840ba25628665be4d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackController
-  laserAttack: {fileID: 199019447}
-  popupSpawner: {fileID: 199019451}
-  initialDelay: 3
-  minCooldown: 3
-  maxCooldown: 6
+  laserPattern: {fileID: 1900000020}
+  popupPattern: {fileID: 199019451}
+  smallRockPattern: {fileID: 1900000003}
+  wallPattern: {fileID: 1900000012}
+  playerHealth: {fileID: 670646809}
+  attackPresets:
+  - {fileID: 11400000, guid: e537f81f3d42456bb13b9e8638c34228, type: 2}
+  - {fileID: 11400000, guid: 9cbe8dd9bb7e4942825bd30c1837e145, type: 2}
+  - {fileID: 11400000, guid: 5d26590f8a504e4683c37227acae71b3, type: 2}
+  - {fileID: 11400000, guid: 16028111715e440889a23b89bdffebe8, type: 2}
+  - {fileID: 11400000, guid: 1e2fafe768f4488c8baf2715f5282bbe, type: 2}
+  fightDuration: 150
+  onFightCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  initialDelay: 0.1
+  minimumActionInterval: 2
+  maximumActionInterval: 4
   automaticAttacks: 1
   allowMultipleAttacks: 1
-  combinedAttackChance: 0.2
 --- !u!95 &199019449
 Animator:
   serializedVersion: 7
@@ -3364,19 +3367,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SystemErrorAttack
   errorPopup: {fileID: 1946967940}
   playerMovement: {fileID: 670646807}
-  enableTestKey: 1
+  enableTestKey: 0
 --- !u!114 &199019451
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 199019445}
+  m_GameObject: {fileID: 566170402}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34b7c7a5f25adae4d873cb829746fb2a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SystemErrorPopupSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::AttackPattern4
+  defaultPreset: {fileID: 11400000, guid: 1e2fafe768f4488c8baf2715f5282bbe, type: 2}
+  popupPrefab: {fileID: 4594524198899692478, guid: 5a906ac6d61a26a4b965e5675f258b7e, type: 3}
+  popupContainer: {fileID: 787537148}
 --- !u!1 &202363597
 GameObject:
   m_ObjectHideFlags: 0
@@ -4212,12 +4218,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 289100511}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -791.60034, y: -654.8758, z: 0}
+  m_LocalScale: {x: 1.4023036, y: 1.4023036, z: 1.4023036}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1185777828}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &303291832
 Mesh:
@@ -9025,8 +9031,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1900000012}
   - component: {fileID: 566170408}
+  - component: {fileID: 1900000020}
+  - component: {fileID: 199019451}
+  - component: {fileID: 1900000012}
   - component: {fileID: 1900000003}
   - component: {fileID: 566170407}
   - component: {fileID: 566170406}
@@ -10975,9 +10983,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c97e75c55742dd44acb18f7b5f47b14, type: 3}
       insertIndex: -1
       addedObject: {fileID: 199019450}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c97e75c55742dd44acb18f7b5f47b14, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 199019451}
   m_SourcePrefab: {fileID: 100100000, guid: 7c97e75c55742dd44acb18f7b5f47b14, type: 3}
 --- !u!1 &691548084
 GameObject:
@@ -12778,10 +12783,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1185777828}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: -400, y: -400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!43 &796529628
 Mesh:
@@ -20576,6 +20581,7 @@ RectTransform:
   - {fileID: 1946967941}
   - {fileID: 1646558907}
   - {fileID: 787537148}
+  - {fileID: 289100514}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -49634,14 +49640,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 418d6b2b1595499789948170c9aac38e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultPreset: {fileID: 11400000, guid: 9cbe8dd9bb7e4942825bd30c1837e145, type: 2}
   rockPrefab: {fileID: 613904915182358266, guid: 4aa8559c8c5037f4295c51db4cb2e136, type: 3}
   arenaBounds: {fileID: 566170403}
-  edgeMargin: 1.5
-  minimumSpacing: 3
-  rockCount: 20
-  spawnInterval: 0
-  heightOffset: 0
-  playOnStart: 1
 --- !u!114 &1900000012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49654,6 +49655,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 248e0b7266224eb993554819bd4b2fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultPreset: {fileID: 11400000, guid: 5d26590f8a504e4683c37227acae71b3, type: 2}
   patternPrefabs:
   - {fileID: 8000000000000040480, guid: 4a66f4fe2a8bcda49b083c4621eccd29, type: 3}
   - {fileID: 8000000000000040467, guid: d57bfc34cd5515b4faebf593f399a687, type: 3}
@@ -49662,11 +49664,20 @@ MonoBehaviour:
   - {fileID: 8000000000000020706, guid: 52e028450ca6e0d4a862ccc0cc9cf2ef, type: 3}
   wallStart: {fileID: 691548085}
   wallEnd: {fileID: 1930551080}
-  movementSpeed: 5
-  waveCount: 5
-  spawnInterval: 3
-  randomOrder: 1
-  playOnStart: 1
+--- !u!114 &1900000020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566170402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57678332345d48eb82b5be09ae6eaa89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackPattern3
+  defaultPreset: {fileID: 11400000, guid: 16028111715e440889a23b89bdffebe8, type: 2}
+  laserAttack: {fileID: 199019447}
 --- !u!43 &1904298463
 Mesh:
   m_ObjectHideFlags: 0
@@ -52556,6 +52567,5 @@ SceneRoots:
   - {fileID: 1930551080}
   - {fileID: 331151689}
   - {fileID: 1185777828}
-  - {fileID: 289100514}
   - {fileID: 202363598}
   - {fileID: 1013204476}

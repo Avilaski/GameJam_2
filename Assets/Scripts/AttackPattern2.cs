@@ -5,42 +5,32 @@ using UnityEngine;
 public class AttackPattern2 : MonoBehaviour
 {
     [SerializeField]
+    private RockWallAttackPreset defaultPreset;
+    private RockWallAttackPreset activePreset;
+    [SerializeField]
     private RockWallPatternController[] patternPrefabs;
     [SerializeField]
     private Transform wallStart;
     [SerializeField]
     private Transform wallEnd;
-    [SerializeField, Min(0.01f)]
-    private float movementSpeed = 5f;
-    [SerializeField, Min(1)]
-    private int waveCount = 5;
-    [SerializeField, Min(0f)]
-    private float spawnInterval = 3f;
-    [SerializeField]
-    private bool randomOrder = true;
-    [SerializeField]
-    private bool playOnStart;
     private readonly List<RockWallPatternController> activePatterns = new List<RockWallPatternController>();
     public bool IsPlaying { get; private set; }
-
-    private void Start()
-    {
-        if (playOnStart)
-        {
-            PlayPattern();
-        }
-    }
 
     [ContextMenu("Play Pattern")]
     public void PlayPattern()
     {
-        if (!Application.isPlaying || IsPlaying)
+        PlayPattern(defaultPreset);
+    }
+
+    public void PlayPattern(RockWallAttackPreset preset)
+    {
+        if (!Application.isPlaying || IsPlaying || preset == null)
         {
             return;
         }
 
         if (wallStart == null || wallEnd == null || patternPrefabs == null ||
-            patternPrefabs.Length == 0 || movementSpeed <= 0f ||
+            patternPrefabs.Length == 0 || preset.MovementSpeed <= 0f ||
             Vector3.Distance(wallStart.position, wallEnd.position) < 0.01f)
         {
             Debug.LogError("Assign wall patterns, distinct WallStart and WallEnd transforms, and positive movement speed.", this);
@@ -56,19 +46,31 @@ public class AttackPattern2 : MonoBehaviour
             }
         }
 
+        foreach (int index in preset.LayoutIndices)
+        {
+            if (index < 0 || index >= patternPrefabs.Length)
+            {
+                Debug.LogError("Preset layout indices must refer to assigned wall layouts.", this);
+                return;
+            }
+        }
+
+        activePreset = Instantiate(preset);
         IsPlaying = true;
         StartCoroutine(SpawnPatterns());
     }
 
     private IEnumerator SpawnPatterns()
     {
-        for (int i = 0; i < waveCount; i++)
+        for (int i = 0; i < activePreset.WaveCount; i++)
         {
-            int index = randomOrder ? Random.Range(0, patternPrefabs.Length) : i % patternPrefabs.Length;
+            int count = activePreset.LayoutIndices.Length > 0 ? activePreset.LayoutIndices.Length : patternPrefabs.Length;
+            int choice = activePreset.RandomOrder ? Random.Range(0, count) : i % count;
+            int index = activePreset.LayoutIndices.Length > 0 ? activePreset.LayoutIndices[choice] : choice;
             SpawnPattern(patternPrefabs[index]);
-            if (i < waveCount - 1)
+            if (i < activePreset.WaveCount - 1 && activePreset.SpawnInterval > 0f)
             {
-                yield return new WaitForSeconds(spawnInterval);
+                yield return new WaitForSeconds(activePreset.SpawnInterval);
             }
         }
 
@@ -79,6 +81,7 @@ public class AttackPattern2 : MonoBehaviour
         }
 
         IsPlaying = false;
+        ClearPreset();
     }
 
     private void SpawnPattern(RockWallPatternController prefab)
@@ -88,11 +91,11 @@ public class AttackPattern2 : MonoBehaviour
         Vector3 direction = (end - start).normalized;
         float travelDistance = Vector3.Distance(start, end);
         RockWallPatternController instance = Instantiate(prefab, start, wallStart.rotation);
-        instance.BeginPattern(direction, travelDistance, movementSpeed);
+        instance.BeginPattern(direction, travelDistance, activePreset.MovementSpeed, activePreset);
         activePatterns.Add(instance);
     }
 
-    private void OnDisable()
+    public void StopPattern()
     {
         StopAllCoroutines();
         foreach (RockWallPatternController pattern in activePatterns)
@@ -106,5 +109,21 @@ public class AttackPattern2 : MonoBehaviour
 
         activePatterns.Clear();
         IsPlaying = false;
+        ClearPreset();
     }
+
+    private void ClearPreset()
+    {
+        if (activePreset != null)
+        {
+            Destroy(activePreset);
+            activePreset = null;
+        }
+    }
+
+    private void OnDisable()
+    {
+        StopPattern();
+    }
+
 }

@@ -7,7 +7,7 @@ public class RockWallPatternController : MonoBehaviour
     private float distanceRemaining;
     public bool IsPlaying { get; private set; }
 
-    public void BeginPattern(Vector3 travelDirection, float travelDistance, float movementSpeed)
+    public void BeginPattern(Vector3 travelDirection, float travelDistance, float movementSpeed, RockWallAttackPreset preset)
     {
         if (movementSpeed <= 0f || travelDistance <= 0f || travelDirection.sqrMagnitude < 0.001f)
         {
@@ -21,7 +21,7 @@ public class RockWallPatternController : MonoBehaviour
         IsPlaying = true;
         foreach (RockWallAttackController wall in GetComponentsInChildren<RockWallAttackController>())
         {
-            wall.BeginAttack(travelDistance / movementSpeed);
+            wall.BeginAttack(travelDistance / movementSpeed, preset);
         }
     }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -12,22 +13,17 @@ public class RockWallAttackController : MonoBehaviour
     private BoxCollider solidCollider;
     [SerializeField]
     private GameObject warningBox;
-    [SerializeField, Min(0f)]
     private float damageDelay;
-    [SerializeField, Min(0f)]
-    private float damageLifetime = 10f;
-    [SerializeField, Min(0f)]
+    private float damageLifetime;
     private float colliderDelay;
-    [SerializeField, Min(0f)]
-    private float colliderLifetime = 10f;
-    [SerializeField]
-    private bool automaticLifetime = true;
-    [SerializeField, Min(0.01f)]
-    private float manualLifetime = 10f;
-    [SerializeField, Min(0f)]
-    private float lifetimePadding = 0.5f;
+    private float colliderLifetime;
+    private bool automaticLifetime;
+    private float manualLifetime;
+    private float lifetimePadding;
     private float elapsed;
     private bool isPlaying;
+    private int damage;
+    private readonly HashSet<PlayerHealth> damagedPlayers = new HashSet<PlayerHealth>();
     public bool IsDamaging => damageHitbox != null && damageHitbox.enabled;
     public BoxCollider DamageHitbox => damageHitbox;
 
@@ -50,14 +46,23 @@ public class RockWallAttackController : MonoBehaviour
         }
     }
 
-    public void BeginAttack(float travelDuration)
+    public void BeginAttack(float travelDuration, RockWallAttackPreset preset)
     {
         if (!enabled || rockEffect == null || damageHitbox == null || solidCollider == null)
         {
             return;
         }
 
+        damageDelay = preset.DamageDelay;
+        damageLifetime = preset.DamageLifetime;
+        colliderDelay = preset.ColliderDelay;
+        colliderLifetime = preset.ColliderLifetime;
+        automaticLifetime = preset.AutomaticLifetime;
+        manualLifetime = preset.ManualLifetime;
+        lifetimePadding = preset.LifetimePadding;
+        damage = preset.Damage;
         elapsed = 0f;
+        damagedPlayers.Clear();
         isPlaying = true;
         rockEffect.gameObject.SetActive(true);
         if (rockEffect.HasFloat("Lifetime"))
@@ -83,6 +88,30 @@ public class RockWallAttackController : MonoBehaviour
     {
         damageHitbox.enabled = elapsed >= damageDelay && elapsed < damageDelay + damageLifetime;
         solidCollider.enabled = elapsed >= colliderDelay && elapsed < colliderDelay + colliderLifetime;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        TryDamage(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        TryDamage(other);
+    }
+
+    private void TryDamage(Collider other)
+    {
+        if (!IsDamaging || damage <= 0)
+        {
+            return;
+        }
+
+        PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
+        if (health != null && health.currentHealth > 0 && damagedPlayers.Add(health))
+        {
+            health.TakeDamage(damage);
+        }
     }
 
     private void OnDisable()

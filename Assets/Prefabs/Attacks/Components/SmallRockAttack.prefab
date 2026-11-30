@@ -79,10 +79,6 @@ MonoBehaviour:
   warningSphere: {fileID: 5727761833998202242}
   damageHitbox: {fileID: 8221489205742419942}
   solidCollider: {fileID: 948641287891498928}
-  warningDuration: 1.5
-  damageLifetime: 0.3
-  colliderLifetime: 3
-  cleanupDelay: 0.5
 --- !u!1 &3599658756457360018
 GameObject:
   m_ObjectHideFlags: 0

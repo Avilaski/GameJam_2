@@ -693,10 +693,3 @@ MonoBehaviour:
   damageHitbox: {fileID: 5712507153676246462}
   solidCollider: {fileID: 80715328650071516}
   warningBox: {fileID: 7625796710261487965}
-  damageDelay: 0
-  damageLifetime: 10
-  colliderDelay: 0
-  colliderLifetime: 10
-  automaticLifetime: 1
-  manualLifetime: 10
-  lifetimePadding: 0.5

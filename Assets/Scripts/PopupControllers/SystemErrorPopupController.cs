@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 
-public class SystemErrorPopup : MonoBehaviour
+public class SystemErrorPopupController : MonoBehaviour
 {
     [Header("Popup Button")]
     public Button closeButton;
@@ -18,6 +18,7 @@ public class SystemErrorPopup : MonoBehaviour
     public AudioClip closeSFX;
 
     public Action OnPopupClosed;
+    private bool isClosed;
 
     private void Start()
     {
@@ -35,12 +36,31 @@ public class SystemErrorPopup : MonoBehaviour
 
     public void ClosePopup()
     {
-        if (audioSource != null && closeSFX != null)
+        if (isClosed)
         {
-            AudioSource.PlayClipAtPoint(closeSFX, Camera.main.transform.position);
+            return;
         }
 
-        OnPopupClosed?.Invoke();
+        isClosed = true;
+        if (audioSource != null && closeSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(closeSFX, Camera.main != null ? Camera.main.transform.position : Vector3.zero);
+        }
+
+        NotifyClosed();
         Destroy(gameObject);
     }
+
+    private void NotifyClosed()
+    {
+        Action callback = OnPopupClosed;
+        OnPopupClosed = null;
+        callback?.Invoke();
+    }
+
+    private void OnDestroy()
+    {
+        NotifyClosed();
+    }
+
 }

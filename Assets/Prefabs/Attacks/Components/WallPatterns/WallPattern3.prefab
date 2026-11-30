@@ -1404,13 +1404,6 @@ MonoBehaviour:
   damageHitbox: {fileID: 162466851509613949}
   solidCollider: {fileID: 5483438661659551007}
   warningBox: {fileID: 2653625084886634910}
-  damageDelay: 0
-  damageLifetime: 10
-  colliderDelay: 0
-  colliderLifetime: 10
-  automaticLifetime: 1
-  manualLifetime: 10
-  lifetimePadding: 0.5
 --- !u!114 &8000000000000039732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1427,13 +1420,6 @@ MonoBehaviour:
   damageHitbox: {fileID: 8442510818557552494}
   solidCollider: {fileID: 4283475266692331276}
   warningBox: {fileID: 6033541001618490253}
-  damageDelay: 0
-  damageLifetime: 10
-  colliderDelay: 0
-  colliderLifetime: 10
-  automaticLifetime: 1
-  manualLifetime: 10
-  lifetimePadding: 0.5
 --- !u!114 &8000000000000040482
 MonoBehaviour:
   m_ObjectHideFlags: 0

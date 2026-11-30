@@ -350,7 +350,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dff8f4e6805bad44b9ded8da622cf2e0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SystemErrorPopup
+  m_EditorClassIdentifier: Assembly-CSharp::SystemErrorPopupController
   closeButton: {fileID: 7894119292069732228}
   errorTitle: {fileID: 2125360675749812865}
   errorMessage: {fileID: 6970593890864679750}

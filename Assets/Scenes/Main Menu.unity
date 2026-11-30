@@ -364,25 +364,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 199019445}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 50d708407617292408058ff7af2b1ff6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LaserAttack
+  m_EditorClassIdentifier: Assembly-CSharp::LaserAttackController
   laserOrigin: {fileID: 0}
   laserBeam: {fileID: 0}
-  startAngle: -60
-  endAngle: 60
-  sweepDuration: 10
-  chargeTime: 0
-  damage: 10
-  laserRange: 65
-  laserRadius: 1
-  damageInterval: 0.5
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
-  enableTestKey: 1
 --- !u!114 &199019448
 MonoBehaviour:
   m_ObjectHideFlags: 0

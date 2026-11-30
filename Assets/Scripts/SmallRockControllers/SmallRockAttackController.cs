@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.VFX;
@@ -13,14 +14,13 @@ public class SmallRockAttackController : MonoBehaviour
     private CapsuleCollider damageHitbox;
     [SerializeField]
     private CapsuleCollider solidCollider;
-    [SerializeField, Min(0f)]
-    private float warningDuration = 2f;
-    [SerializeField, Min(0f)]
-    private float damageLifetime = 0.3f;
-    [SerializeField, Min(0f)]
-    private float colliderLifetime = 3f;
-    [SerializeField, Min(0f)]
-    private float cleanupDelay = 0.5f;
+    private float warningDuration;
+    private float damageLifetime;
+    private float colliderLifetime;
+    private float cleanupDelay;
+    private int damage;
+    private bool isConfigured;
+    private readonly HashSet<PlayerHealth> damagedPlayers = new HashSet<PlayerHealth>();
     public bool IsDamaging => damageHitbox != null && damageHitbox.enabled;
 
     private void Awake()
@@ -39,8 +39,24 @@ public class SmallRockAttackController : MonoBehaviour
         warningSphere.SetActive(false);
     }
 
+    public void Configure(SmallRockAttackPreset preset)
+    {
+        isConfigured = true;
+        warningDuration = preset.WarningDuration;
+        damageLifetime = preset.DamageLifetime;
+        colliderLifetime = preset.ColliderLifetime;
+        cleanupDelay = preset.CleanupDelay;
+        damage = preset.Damage;
+    }
+
     private IEnumerator Start()
     {
+        if (!isConfigured)
+        {
+            Debug.LogError("Spawn small rocks through AttackPattern1 with a preset.", this);
+            yield break;
+        }
+
         warningSphere.transform.localScale = Vector3.zero; // Weird bug where the first frame shows the full size of the sphere, even though the animator starts it at 0, keep this to fix
         warningSphere.SetActive(true);
         yield return new WaitForSeconds(warningDuration);
@@ -60,6 +76,30 @@ public class SmallRockAttackController : MonoBehaviour
 
         yield return new WaitForSeconds(cleanupDelay);
         Destroy(gameObject);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        TryDamage(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        TryDamage(other);
+    }
+
+    private void TryDamage(Collider other)
+    {
+        if (!IsDamaging || damage <= 0)
+        {
+            return;
+        }
+
+        PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
+        if (health != null && health.currentHealth > 0 && damagedPlayers.Add(health))
+        {
+            health.TakeDamage(damage);
+        }
     }
 
     private void OnDisable()
