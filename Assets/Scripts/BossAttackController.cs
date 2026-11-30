@@ -26,11 +26,19 @@ public class BossAttackController : MonoBehaviour
 
     [Header("Attack Audio")]
     [SerializeField]
-    private AudioClip[] attackSounds;
+    private AudioClip flexingSound;
+    [SerializeField]
+    private AudioClip monsterAttackSound;
+    [SerializeField]
+    private AudioClip kaijuGrowlSound;
+    [SerializeField]
+    private AudioClip[] roarSounds;
+    [SerializeField, Min(0f)]
+    private float roarSoundDelay = 0.25f;
     [SerializeField, Range(0f, 1f)]
     private float attackSoundVolume = 0.6f;
     [SerializeField, Min(0f)]
-    private float attackSoundDelay = 0.25f;
+    private float flexingSoundDelay = 0.25f;
     private AudioSource attackSoundSource;
 
     [Header("Fight Timing")]
@@ -181,8 +189,8 @@ public class BossAttackController : MonoBehaviour
     {
         isWindingUp = true;
         pendingPreset = Instantiate(preset);
-        PlayAttackAnimation(pendingPreset);
-        StartCoroutine(PlayDelayedAttackSound());
+        string animation = PlayAttackAnimation(pendingPreset);
+        PlayAnimationSound(animation);
         if (pendingPreset.WindupDuration > 0f)
         {
             yield return new WaitForSeconds(pendingPreset.WindupDuration);
@@ -217,50 +225,85 @@ public class BossAttackController : MonoBehaviour
         isWindingUp = false;
     }
 
-    private IEnumerator PlayDelayedAttackSound()
+    private void PlayAnimationSound(string animation)
     {
-        if (attackSoundDelay > 0f)
+        AudioClip clip = null;
+        float delay = 0f;
+        switch (animation)
         {
-            yield return new WaitForSeconds(attackSoundDelay);
+            case "Flexing":
+                clip = ChooseSound(flexingSound, kaijuGrowlSound);
+                delay = flexingSoundDelay;
+                break;
+            case "Punch":
+            case "Swiping":
+            case "Downward":
+                clip = ChooseSound(monsterAttackSound, kaijuGrowlSound);
+                break;
+            case "Roar":
+                if (roarSounds != null && roarSounds.Length > 0)
+                {
+                    clip = roarSounds[Random.Range(0, roarSounds.Length)];
+                }
+
+                delay = roarSoundDelay;
+                break;
         }
 
-        if (IsFightActive && playerHealth != null && playerHealth.currentHealth > 0)
+        if (clip != null)
         {
-            PlayAttackSound();
+            StartCoroutine(PlayDelayedAttackSound(clip, delay));
         }
     }
 
-    private void PlayAttackSound()
+    private AudioClip ChooseSound(AudioClip first, AudioClip second)
     {
-        if (attackSounds == null || attackSounds.Length == 0)
+        if (first == null)
         {
-            return;
+            return second;
         }
 
-        AudioClip clip = attackSounds[Random.Range(0, attackSounds.Length)];
-        if (clip != null)
+        if (second == null)
+        {
+            return first;
+        }
+
+        return Random.value < 0.5f ? first : second;
+    }
+
+    private IEnumerator PlayDelayedAttackSound(AudioClip clip, float delay)
+    {
+        if (delay > 0f)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+
+        if (IsFightActive && playerHealth != null && playerHealth.currentHealth > 0)
         {
             attackSoundSource.Stop();
             attackSoundSource.PlayOneShot(clip, attackSoundVolume);
         }
     }
 
-    private void PlayAttackAnimation(BossAttackPreset preset)
+    private string PlayAttackAnimation(BossAttackPreset preset)
     {
-        if (attackAnimator == null)
-        {
-            return;
-        }
-
+        string animation = null;
         if (preset is LaserAttackPreset)
         {
-            attackAnimator.CrossFadeInFixedTime("Roar", 0.1f, 0, 0f);
+            animation = "Roar";
         }
         else if (preset is SmallRockAttackPreset || preset is RockWallAttackPreset)
         {
             string[] attacks = { "Flexing", "Punch", "Swiping", "Downward" };
-            attackAnimator.CrossFadeInFixedTime(attacks[Random.Range(0, attacks.Length)], 0.1f, 0, 0f);
+            animation = attacks[Random.Range(0, attacks.Length)];
         }
+
+        if (attackAnimator != null && animation != null)
+        {
+            attackAnimator.CrossFadeInFixedTime(animation, 0.1f, 0, 0f);
+        }
+
+        return animation;
     }
 
     private bool IsAnyAttackPlaying()

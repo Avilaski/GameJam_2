@@ -5493,11 +5493,15 @@ MonoBehaviour:
   maximumActionInterval: 4
   automaticAttacks: 1
   allowMultipleAttacks: 1
-  attackSounds:
-  - {fileID: 8300000, guid: 0baa1c85e840a484b878393528a3e10a, type: 3}
-  - {fileID: 8300000, guid: 11dc1b08001525248bedf3976063178e, type: 3}
   attackSoundVolume: 0.6
-  attackSoundDelay: 0.25
+  flexingSound: {fileID: 8300000, guid: 1a6b191fd8e84f98afe6539de9322426, type: 3}
+  monsterAttackSound: {fileID: 8300000, guid: 11dc1b08001525248bedf3976063178e, type: 3}
+  kaijuGrowlSound: {fileID: 8300000, guid: 0baa1c85e840a484b878393528a3e10a, type: 3}
+  flexingSoundDelay: 0.25
+  roarSoundDelay: 0.25
+  roarSounds:
+  - {fileID: 8300000, guid: 3653e2112dad58541b94d4c43865bdd6, type: 3}
+  - {fileID: 8300000, guid: 545cc69def7e47cfa6b82ed7d2b27cc2, type: 3}
 --- !u!95 &199019449
 Animator:
   serializedVersion: 7
@@ -13709,6 +13713,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 8400000000000000000}
   - component: {fileID: 566170408}
   - component: {fileID: 1900000020}
   - component: {fileID: 199019451}
@@ -73821,3 +73826,19 @@ SceneRoots:
   - {fileID: 808976956}
   - {fileID: 1929785131}
   - {fileID: 743620610}
+--- !u!114 &8400000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566170402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 369ab35951874b3093a5c4f463e96ba1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  music: {fileID: 8300000, guid: 86a52421d8f6d8b4eaa37e5491bb89d3, type: 3}
+  volume: 0.35
+  playerHealth: {fileID: 670646809}
+  bossController: {fileID: 199019448}
