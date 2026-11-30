@@ -5484,20 +5484,32 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 16028111715e440889a23b89bdffebe8, type: 2}
   - {fileID: 11400000, guid: 1e2fafe768f4488c8baf2715f5282bbe, type: 2}
   attackAnimator: {fileID: 199019449}
-  fightDuration: 150
-  onFightCompleted:
-    m_PersistentCalls:
-      m_Calls: []
-  initialDelay: 0.1
-  minimumActionInterval: 2
-  maximumActionInterval: 4
-  automaticAttacks: 1
-  allowMultipleAttacks: 1
   attackSounds:
   - {fileID: 8300000, guid: 0baa1c85e840a484b878393528a3e10a, type: 3}
   - {fileID: 8300000, guid: 11dc1b08001525248bedf3976063178e, type: 3}
   attackSoundVolume: 0.6
   attackSoundDelay: 0.25
+  fightDuration: 165
+  onFightCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1013204477}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: WinGameOver
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  initialDelay: 0.1
+  minimumActionInterval: 2
+  maximumActionInterval: 4
+  automaticAttacks: 1
+  allowMultipleAttacks: 1
 --- !u!95 &199019449
 Animator:
   serializedVersion: 7
@@ -15848,6 +15860,7 @@ MonoBehaviour:
   gravity: -9.81
   jumpHeight: 2
   animator: {fileID: 1318701183}
+  runForwardLean: 8
 --- !u!143 &670646808
 CharacterController:
   m_ObjectHideFlags: 0

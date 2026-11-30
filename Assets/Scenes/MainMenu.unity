@@ -386,19 +386,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a1bc099ea8dc8840ba25628665be4d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackController
-  laserAttack: {fileID: 199019447}
-  systemErrorAttack: {fileID: 0}
-  initialDelay: 3
-  minCooldown: 3
-  maxCooldown: 6
-  automaticAttacks: 1
-  allowMultipleAttacks: 1
-  combinedAttackChance: 0.2
+  laserPattern: {fileID: 0}
+  popupPattern: {fileID: 0}
+  smallRockPattern: {fileID: 0}
+  wallPattern: {fileID: 0}
+  playerHealth: {fileID: 0}
+  attackPresets: []
+  attackAnimator: {fileID: 0}
   attackSounds:
   - {fileID: 8300000, guid: 0baa1c85e840a484b878393528a3e10a, type: 3}
   - {fileID: 8300000, guid: 11dc1b08001525248bedf3976063178e, type: 3}
   attackSoundVolume: 0.6
   attackSoundDelay: 0.25
+  fightDuration: 150
+  onFightCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  initialDelay: 3
+  minimumActionInterval: 3
+  maximumActionInterval: 6
+  automaticAttacks: 1
+  allowMultipleAttacks: 1
 --- !u!114 &199019449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -765,6 +773,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &384926964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 384926966}
+  - component: {fileID: 384926965}
+  m_Layer: 0
+  m_Name: GameOverManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &384926965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384926964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11319defc783f244b02a7f2b7aa9cee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
+--- !u!4 &384926966
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384926964}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 460.07254, y: 0, z: -381.86066}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &495631565
 GameObject:
   m_ObjectHideFlags: 0
@@ -1036,6 +1088,18 @@ MonoBehaviour:
       - m_Target: {fileID: 77318845}
         m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
         m_MethodName: PlayClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 384926965}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: ExitGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2286,16 +2350,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2078953162}
   m_CullTransparentMesh: 1
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 330585546}
-  - {fileID: 680867391}
-  - {fileID: 331151689}
-  - {fileID: 289100514}
-  - {fileID: 77318842}
-  - {fileID: 945308230}
 --- !u!114 &8200000000000000000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2310,6 +2364,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startSource: {fileID: 8300000000000000000}
   startClip: {fileID: 8300000, guid: c0df2f459d1e76744929bbb4f677633a, type: 3}
+  startSoundDuration: 0
+  startFadeOutDuration: 0.3
   loopSource: {fileID: 8300000000000000001}
   fadeOutDuration: 1.5
 --- !u!82 &8300000000000000000
@@ -2506,3 +2562,14 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 330585546}
+  - {fileID: 680867391}
+  - {fileID: 331151689}
+  - {fileID: 289100514}
+  - {fileID: 77318842}
+  - {fileID: 945308230}
+  - {fileID: 384926966}
