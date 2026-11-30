@@ -14,6 +14,7 @@ public class SmallRockAttackController : MonoBehaviour
     private CapsuleCollider damageHitbox;
     [SerializeField]
     private CapsuleCollider solidCollider;
+    private AttackAudioController attackAudio;
     private float warningDuration;
     private float damageLifetime;
     private float colliderLifetime;
@@ -25,6 +26,7 @@ public class SmallRockAttackController : MonoBehaviour
 
     private void Awake()
     {
+        attackAudio = GetComponent<AttackAudioController>();
         if (rockEffect == null || warningSphere == null || damageHitbox == null || solidCollider == null)
         {
             Debug.LogError("Assign the rock effect, warning sphere, and both capsule colliders.", this);
@@ -65,6 +67,10 @@ public class SmallRockAttackController : MonoBehaviour
         rockEffect.gameObject.SetActive(true);
         rockEffect.Reinit();
         rockEffect.Play();
+        if (attackAudio != null)
+        {
+            attackAudio.PlayAttack(Mathf.Max(damageLifetime, colliderLifetime) + cleanupDelay);
+        }
         damageHitbox.enabled = true;
         solidCollider.enabled = true;
 
@@ -105,6 +111,10 @@ public class SmallRockAttackController : MonoBehaviour
     private void OnDisable()
     {
         StopAllCoroutines();
+        if (attackAudio != null)
+        {
+            attackAudio.StopAttack();
+        }
         if (damageHitbox != null)
         {
             damageHitbox.enabled = false;

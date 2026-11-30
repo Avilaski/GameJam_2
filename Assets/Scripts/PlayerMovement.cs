@@ -10,12 +10,34 @@ public class PlayerMovement : MonoBehaviour
     public float gravity = -9.81f;
     public float jumpHeight = 2f;
 
+    [SerializeField]
+    private Animator animator;
+    [SerializeField, Range(-20f, 20f)]
+    [Tooltip("Forward upper-body correction while running. Zero uses the original animation posture.")]
+    private float runForwardLean = 8f;
+
     private CharacterController controller;
     private float verticalVelocity;
+    private Transform spine;
+    private float runPoseWeight;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+
+        if (animator != null)
+        {
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            if (animator.isHuman)
+            {
+                spine = animator.GetBoneTransform(HumanBodyBones.Spine);
+            }
+        }
     }
 
     void Update()
@@ -59,12 +81,15 @@ public class PlayerMovement : MonoBehaviour
             verticalVelocity = -2f;
         }
 
+        bool jumped = false;
+
         // Jump
         if (controller.isGrounded &&
             Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             verticalVelocity =
                 Mathf.Sqrt(jumpHeight * -2f * gravity);
+            jumped = true;
         }
 
         // Apply gravity
@@ -75,5 +100,28 @@ public class PlayerMovement : MonoBehaviour
         movement.y = verticalVelocity;
 
         controller.Move(movement * Time.deltaTime);
+        if (animator != null)
+        {
+            animator.SetFloat("MoveSpeed", direction.magnitude);
+            animator.SetBool("Grounded", !jumped && controller.isGrounded);
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (animator == null || spine == null || !animator.isActiveAndEnabled || Time.deltaTime <= 0f)
+        {
+            return;
+        }
+
+        AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+        bool running = current.IsName("Run");
+        if (animator.IsInTransition(0))
+        {
+            running = animator.GetNextAnimatorStateInfo(0).IsName("Run");
+        }
+
+        runPoseWeight = Mathf.MoveTowards(runPoseWeight, running ? 1f : 0f, Time.deltaTime * 15f);
+        spine.rotation = Quaternion.AngleAxis(runForwardLean * runPoseWeight, transform.right) * spine.rotation;
     }
 }

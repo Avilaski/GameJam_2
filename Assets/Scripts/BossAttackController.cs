@@ -20,6 +20,19 @@ public class BossAttackController : MonoBehaviour
     [SerializeField]
     private BossAttackPreset[] attackPresets;
 
+    [Header("Animation")]
+    [SerializeField]
+    private Animator attackAnimator;
+
+    [Header("Attack Audio")]
+    [SerializeField]
+    private AudioClip[] attackSounds;
+    [SerializeField, Range(0f, 1f)]
+    private float attackSoundVolume = 0.6f;
+    [SerializeField, Min(0f)]
+    private float attackSoundDelay = 0.25f;
+    private AudioSource attackSoundSource;
+
     [Header("Fight Timing")]
     [SerializeField, Min(0.01f)]
     private float fightDuration = 150f;
@@ -47,6 +60,15 @@ public class BossAttackController : MonoBehaviour
     public bool HasCompleted { get; private set; }
     public float RemainingTime => Mathf.Max(0f, fightDuration - elapsed);
     public UnityEvent OnFightCompleted => onFightCompleted;
+
+    private void Awake()
+    {
+        attackSoundSource = gameObject.AddComponent<AudioSource>();
+        attackSoundSource.playOnAwake = false;
+        attackSoundSource.loop = false;
+        attackSoundSource.spatialBlend = 0f;
+        attackSoundSource.dopplerLevel = 0f;
+    }
 
     private void Start()
     {
@@ -159,6 +181,8 @@ public class BossAttackController : MonoBehaviour
     {
         isWindingUp = true;
         pendingPreset = Instantiate(preset);
+        PlayAttackAnimation(pendingPreset);
+        StartCoroutine(PlayDelayedAttackSound());
         if (pendingPreset.WindupDuration > 0f)
         {
             yield return new WaitForSeconds(pendingPreset.WindupDuration);
@@ -193,6 +217,52 @@ public class BossAttackController : MonoBehaviour
         isWindingUp = false;
     }
 
+    private IEnumerator PlayDelayedAttackSound()
+    {
+        if (attackSoundDelay > 0f)
+        {
+            yield return new WaitForSeconds(attackSoundDelay);
+        }
+
+        if (IsFightActive && playerHealth != null && playerHealth.currentHealth > 0)
+        {
+            PlayAttackSound();
+        }
+    }
+
+    private void PlayAttackSound()
+    {
+        if (attackSounds == null || attackSounds.Length == 0)
+        {
+            return;
+        }
+
+        AudioClip clip = attackSounds[Random.Range(0, attackSounds.Length)];
+        if (clip != null)
+        {
+            attackSoundSource.Stop();
+            attackSoundSource.PlayOneShot(clip, attackSoundVolume);
+        }
+    }
+
+    private void PlayAttackAnimation(BossAttackPreset preset)
+    {
+        if (attackAnimator == null)
+        {
+            return;
+        }
+
+        if (preset is LaserAttackPreset)
+        {
+            attackAnimator.CrossFadeInFixedTime("Roar", 0.1f, 0, 0f);
+        }
+        else if (preset is SmallRockAttackPreset || preset is RockWallAttackPreset)
+        {
+            string[] attacks = { "Flexing", "Punch", "Swiping", "Downward" };
+            attackAnimator.CrossFadeInFixedTime(attacks[Random.Range(0, attacks.Length)], 0.1f, 0, 0f);
+        }
+    }
+
     private bool IsAnyAttackPlaying()
     {
         return (laserPattern != null && laserPattern.IsPlaying) ||
@@ -204,6 +274,10 @@ public class BossAttackController : MonoBehaviour
     public void StopFight()
     {
         IsFightActive = false;
+        if (attackSoundSource != null)
+        {
+            attackSoundSource.Stop();
+        }
         StopAllCoroutines();
         isWindingUp = false;
         if (pendingPreset != null)

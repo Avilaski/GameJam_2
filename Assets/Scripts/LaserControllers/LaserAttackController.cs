@@ -22,6 +22,7 @@ public class LaserAttackController : MonoBehaviour
     [SerializeField]
     private LayerMask playerLayer;
 
+    private AttackAudioController attackAudio;
     private bool isAttacking = false;
     private Quaternion originalRotation;
     private float nextDamageTime;
@@ -30,6 +31,7 @@ public class LaserAttackController : MonoBehaviour
 
     private void Awake()
     {
+        attackAudio = GetComponent<AttackAudioController>();
         if (laserBeam == null)
         {
             if (enabled)
@@ -105,6 +107,10 @@ public class LaserAttackController : MonoBehaviour
 
         // Start the laser
         laserBeam.Play(true);
+        if (attackAudio != null)
+        {
+            attackAudio.PlayAttack(sweepDuration);
+        }
 
         float elapsedTime = 0f;
         nextDamageTime = Time.time;
@@ -130,6 +136,11 @@ public class LaserAttackController : MonoBehaviour
             elapsedTime += Time.deltaTime;
 
             yield return null;
+        }
+
+        if (attackAudio != null)
+        {
+            attackAudio.StopAttack();
         }
 
         // Stop and clear particles
@@ -202,6 +213,10 @@ public class LaserAttackController : MonoBehaviour
 
     public void StopAttack()
     {
+        if (attackAudio != null)
+        {
+            attackAudio.StopAttack();
+        }
         StopAllCoroutines();
         isAttacking = false;
         if (laserBeam != null)

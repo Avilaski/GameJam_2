@@ -61,8 +61,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8000000000000058005}
   - component: {fileID: 9042666155461801445}
+  - component: {fileID: 8000000000000058005}
   - component: {fileID: 8149773844034383387}
   m_Layer: 0
   m_Name: RockWall (1)
@@ -89,6 +89,22 @@ Transform:
   - {fileID: 8667000954747924673}
   m_Father: {fileID: 8131436805808328593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8000000000000058005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 550717066144804923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb4e0b9e3ef44cdca59411282b2381b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rockEffect: {fileID: 1402462194957716761}
+  damageHitbox: {fileID: 3597852172926534382}
+  solidCollider: {fileID: 9202551313869214348}
+  warningBox: {fileID: 1692368521517671949}
 --- !u!54 &8149773844034383387
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -975,8 +991,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8000000000000060253}
   - component: {fileID: 8131436805808328593}
+  - component: {fileID: 8300000000000000000}
+  - component: {fileID: 8300000000000000001}
+  - component: {fileID: 8100000000000000000}
+  - component: {fileID: 8000000000000060253}
   m_Layer: 0
   m_Name: WallPattern4
   m_TagString: Untagged
@@ -1002,6 +1021,228 @@ Transform:
   - {fileID: 9042666155461801445}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &8300000000000000000
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5824264108330535207}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.573
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &8300000000000000001
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5824264108330535207}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 587946a3c56f1004a87a0484e566ccd9, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.606
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &8100000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5824264108330535207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8268291033c34cd48f27086951b8f54e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startSource: {fileID: 8300000000000000000}
+  startClip: {fileID: 0}
+  loopSource: {fileID: 8300000000000000001}
+  fadeOutDuration: 13
+--- !u!114 &8000000000000060253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5824264108330535207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 145804bed3fe419297b03aea146b1473, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6441232971296399914
 GameObject:
   m_ObjectHideFlags: 0
@@ -1538,8 +1779,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8000000000000058754}
   - component: {fileID: 1471164178855649346}
+  - component: {fileID: 8000000000000058754}
   - component: {fileID: 1733165479947107260}
   m_Layer: 0
   m_Name: RockWall
@@ -1566,6 +1807,22 @@ Transform:
   - {fileID: 1248622451965797734}
   m_Father: {fileID: 8131436805808328593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8000000000000058754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7975921888478717340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb4e0b9e3ef44cdca59411282b2381b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rockEffect: {fileID: 8818658421501434046}
+  damageHitbox: {fileID: 6411581668877948745}
+  solidCollider: {fileID: 1631050021497308971}
+  warningBox: {fileID: 9108566289023644586}
 --- !u!54 &1733165479947107260
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1601,8 +1858,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8000000000000059504}
   - component: {fileID: 125361525275989234}
+  - component: {fileID: 8000000000000059504}
   - component: {fileID: 998267980516986636}
   m_Layer: 0
   m_Name: RockWall (2)
@@ -1629,6 +1886,22 @@ Transform:
   - {fileID: 325385223864078806}
   m_Father: {fileID: 8131436805808328593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8000000000000059504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8892310259186700588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb4e0b9e3ef44cdca59411282b2381b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rockEffect: {fileID: 8049573822601522190}
+  damageHitbox: {fileID: 5561237647546622969}
+  solidCollider: {fileID: 249203178281005979}
+  warningBox: {fileID: 7764169911356737306}
 --- !u!54 &998267980516986636
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2066,63 +2339,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.02, y: 4.87, z: 1}
   m_Center: {x: 0, y: 1.59, z: 0}
---- !u!114 &8000000000000058005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 550717066144804923}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb4e0b9e3ef44cdca59411282b2381b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rockEffect: {fileID: 1402462194957716761}
-  damageHitbox: {fileID: 3597852172926534382}
-  solidCollider: {fileID: 9202551313869214348}
-  warningBox: {fileID: 1692368521517671949}
---- !u!114 &8000000000000058754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7975921888478717340}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb4e0b9e3ef44cdca59411282b2381b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rockEffect: {fileID: 8818658421501434046}
-  damageHitbox: {fileID: 6411581668877948745}
-  solidCollider: {fileID: 1631050021497308971}
-  warningBox: {fileID: 9108566289023644586}
---- !u!114 &8000000000000059504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8892310259186700588}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb4e0b9e3ef44cdca59411282b2381b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rockEffect: {fileID: 8049573822601522190}
-  damageHitbox: {fileID: 5561237647546622969}
-  solidCollider: {fileID: 249203178281005979}
-  warningBox: {fileID: 7764169911356737306}
---- !u!114 &8000000000000060253
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5824264108330535207}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 145804bed3fe419297b03aea146b1473, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

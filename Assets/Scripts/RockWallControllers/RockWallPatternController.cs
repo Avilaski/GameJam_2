@@ -19,6 +19,11 @@ public class RockWallPatternController : MonoBehaviour
         speed = movementSpeed;
         distanceRemaining = travelDistance;
         IsPlaying = true;
+        AttackAudioController attackAudio = GetComponent<AttackAudioController>();
+        if (attackAudio != null)
+        {
+            attackAudio.PlayAttack(travelDistance / movementSpeed);
+        }
         foreach (RockWallAttackController wall in GetComponentsInChildren<RockWallAttackController>())
         {
             wall.BeginAttack(travelDistance / movementSpeed, preset);
